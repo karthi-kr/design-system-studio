@@ -1,0 +1,39 @@
+<div
+  class="success-message"
+  *ngIf="message"
+>
+  {{ message }}
+</div>
+
+<label class="import-btn">
+  Import JSON
+  <input
+    type="file"
+    accept=".json"
+    (change)="importJson($event)"
+    hidden
+  >
+</label>
+<button
+  class="export-btn"
+  [class.active]="selectedExport === 'json'"
+  (click)="downloadJson()"
+>
+  JSON
+</button>
+
+<button
+  class="export-btn"
+  [class.active]="selectedExport === 'scss'"
+  (click)="downloadScss()"
+>
+  SCSS
+</button>
+
+<button
+  class="export-btn"
+  [class.active]="selectedExport === 'css'"
+  (click)="downloadCssVariables()"
+>
+  CSS Variables
+</button>

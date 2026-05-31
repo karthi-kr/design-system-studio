@@ -1,0 +1,83 @@
+<div class="dashboard">
+
+  <aside class="sidebar">
+
+  <h2>🎨 Design System</h2>
+
+  <nav>
+
+    <div
+      class="nav-item"
+      [ngClass]="{ active: activeMenu === 'tokens' }"
+      (click)="scrollToSection('token-section', 'tokens')"
+    >
+      🎨 Token Studio
+    </div>
+
+    <div
+      class="nav-item"
+      [ngClass]="{ active: activeMenu === 'playground' }"
+      (click)="scrollToSection('playground-section', 'playground')"
+    >
+      🧩 Playground
+    </div>
+
+    <div
+      class="nav-item"
+      [ngClass]="{ active: activeMenu === 'health' }"
+      (click)="scrollToSection('health-section', 'health')"
+    >
+      📊 Health
+    </div>
+
+    <div
+      class="nav-item"
+      [ngClass]="{ active: activeMenu === 'export' }"
+      (click)="scrollToSection('export-section', 'export')"
+    >
+      📦 Export
+    </div>
+
+  </nav>
+
+</aside>
+
+  <main class="content">
+
+    <div class="topbar">
+
+      <div class="welcome">
+
+        <h3>Welcome Back 👋</h3>
+
+        <span>
+          Design System Studio Dashboard
+        </span>
+
+      </div>
+
+      <div class="top-actions">
+
+        <div class="user-chip">
+          {{userInitial}}
+        </div>
+
+        <span class="username">
+    {{ username }}
+  </span>
+        <button
+          class="logout-btn"
+          (click)="logout()"
+        >
+          Logout
+        </button>
+
+      </div>
+
+    </div>
+
+    <app-token-studio></app-token-studio>
+
+  </main>
+
+</div>

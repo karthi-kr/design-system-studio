@@ -1,0 +1,19 @@
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.preview-table th {
+  text-align: left;
+  padding: 12px;
+  background: rgba(255,255,255,.05);
+}
+
+.preview-table td {
+  padding: 12px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.preview-table tr:hover {
+  background: rgba(255,255,255,.03);
+}

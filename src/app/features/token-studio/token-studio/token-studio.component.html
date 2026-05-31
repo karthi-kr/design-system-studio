@@ -1,0 +1,266 @@
+<div class="token-studio-layout">
+    <!-- Left Panel -->
+    <div  id="token-section" class="token-panel">
+        <h2>🎨 Design Tokens</h2>
+        <label>Industry Preset</label>
+
+<br><br>
+
+<select
+  class="preset-select"
+  (change)="updatePreset($event)"
+>
+  <option>Banking</option>
+  <option>Healthcare</option>
+  <option>Retail</option>
+  <option>Education</option>
+</select>
+
+<br><br>
+
+        <!-- Primary Color -->
+        <label>Primary Color</label>
+
+        <br /><br />
+
+        <input type="color" [value]="designSystemService.tokens().primaryColor" (input)="updatePrimaryColor($event)" />
+
+        <span style="margin-left: 10px">
+            {{ designSystemService.tokens().primaryColor }}
+        </span>
+
+        <br /><br />
+
+        <!-- Secondary Color -->
+        <label>Secondary Color</label>
+
+        <br /><br />
+
+        <input type="color" [value]="designSystemService.tokens().secondaryColor"
+            (input)="updateSecondaryColor($event)" />
+
+        <span style="margin-left: 10px">
+            {{ designSystemService.tokens().secondaryColor }}
+        </span>
+
+        <br /><br />
+
+        <!-- Border Radius -->
+        <label>
+            Border Radius:
+            {{ designSystemService.tokens().borderRadius }}px
+        </label>
+
+        <br /><br />
+
+        <input type="range" min="0" max="50" [value]="designSystemService.tokens().borderRadius"
+            (input)="updateBorderRadius($event)" />
+
+        <br /><br />
+
+        <!-- Dark Mode -->
+        <label>
+            <input type="checkbox" [checked]="designSystemService.tokens().darkMode" (change)="toggleDarkMode()" />
+            Dark Mode
+        </label>
+
+        <br /><br />
+
+        <!-- Font Size -->
+        <label>
+            Font Size:
+            {{ designSystemService.tokens().fontSize }}px
+        </label>
+
+        <br /><br />
+
+        <input type="range" min="12" max="32" [value]="designSystemService.tokens().fontSize"
+            (input)="updateFontSize($event)" />
+
+        <br /><br />
+
+        <!-- Font Weight -->
+        <label>
+            Font Weight:
+            {{ designSystemService.tokens().fontWeight }}
+        </label>
+
+        <br /><br />
+
+        <input type="range" min="100" max="900" step="100" [value]="designSystemService.tokens().fontWeight"
+            (input)="updateFontWeight($event)" />
+
+        <br /><br />
+
+        <!-- Font Family -->
+        <label>Font Family</label>
+
+        <br /><br />
+
+        <select [value]="designSystemService.tokens().fontFamily" (change)="updateFontFamily($event)">
+            <option value="Arial">Arial</option>
+            <option value="Roboto">Roboto</option>
+            <option value="Poppins">Poppins</option>
+            <option value="Inter">Inter</option>
+        </select>
+        <br><br>
+<label>Theme Name</label>
+
+<br /><br />
+
+<input
+  type="text"
+  [(ngModel)]="themeName"
+  placeholder="Enter theme name"
+/>
+
+<br /><br />
+
+<button
+  class="save-theme-btn"
+  (click)="saveTheme()"
+>
+  Save Theme
+</button>
+<br /><br />
+
+<h4>Saved Themes</h4>
+
+<ul>
+  @for (theme of designSystemService.savedThemes(); track theme.name) {
+
+ <li class="saved-theme-item">
+
+  <span
+    (click)="designSystemService.loadTheme(theme.name)"
+  >
+    {{ theme.name }}
+  </span>
+
+  <button
+    class="delete-theme-btn"
+    (click)="designSystemService.deleteTheme(theme.name)"
+  >
+    <i class="pi pi-trash"></i>
+  </button>
+
+</li>
+
+  }
+</ul>
+
+<br /><br />
+<button
+  class="reset-btn"
+  (click)="designSystemService.resetTokens()"
+>
+  Reset Theme
+</button>
+<br /><br />
+
+<h4>Theme Marketplace</h4>
+
+@for (theme of marketplaceThemes; track theme.name) {
+
+  <div class="marketplace-item">
+
+    <div class="theme-info">
+
+      <span class="theme-name">
+        {{ theme.name }}
+      </span>
+
+      <div class="theme-colors">
+
+        <span
+          class="color-dot"
+          [style.background]="theme.primaryColor"
+        ></span>
+
+        <span
+          class="color-dot"
+          [style.background]="theme.secondaryColor"
+        ></span>
+
+      </div>
+
+    </div>
+
+    <button
+      class="apply-theme-btn"
+      [style.background]="theme.primaryColor"
+      (click)="designSystemService.applyMarketplaceTheme(theme)"
+    >
+      Apply
+    </button>
+
+  </div>
+
+}
+    </div>
+
+    <!-- Right Panel -->
+    <div   id="playground-section" class="preview-panel">
+        <h2>🧩 Component Playground</h2>
+
+        <div  class="component-grid">
+            <!-- Live Preview -->
+            <div class="component-card">
+                <h3>Live Preview</h3>
+
+                <div class="preview-box" [style.background-color]="
+            designSystemService.tokens().darkMode
+              ? '#1f2937'
+              : designSystemService.tokens().primaryColor
+          " [style.border-radius.px]="designSystemService.tokens().borderRadius">
+                    Live Preview
+                </div>
+            </div>
+
+            <!-- Button -->
+            <div class="component-card">
+                <h3>Button</h3>
+
+                <app-button-preview></app-button-preview>
+            </div>
+
+            <!-- Input -->
+            <div class="component-card">
+                <h3>Input</h3>
+
+                <app-input-preview></app-input-preview>
+            </div>
+
+            <!-- Card -->
+            <div  class="component-card health-card">
+                <h3>Card</h3>
+
+                <app-card-preview></app-card-preview>
+            </div>
+            <div class="component-card">
+                <h3>Badges</h3>
+                <app-badge-preview></app-badge-preview>
+            </div>
+            <div class="component-card">
+                <h3>Alerts</h3>
+                <app-alert-preview></app-alert-preview>
+            </div>
+            <div  id="health-section" class="component-card">
+                <h3>Theme Health</h3>
+                <app-theme-health></app-theme-health>
+            </div>
+            <div id="export-section" class="component-card export-card">
+  <h3>Export Center</h3>
+  <app-export-center></app-export-center>
+</div>
+<div class="component-card table-card full-width">
+  <h3>Table Preview</h3>
+  <app-table-preview></app-table-preview>
+</div>
+<div class="component-card">
+  <h3>Dialog Preview</h3>
+  <app-dialog-preview></app-dialog-preview>
+</div>
+        </div>
+    </div>
+</div>

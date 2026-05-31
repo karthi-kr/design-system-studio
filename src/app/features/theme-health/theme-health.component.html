@@ -1,0 +1,40 @@
+<div class="health-card">
+
+  <div class="score">
+    {{ score }}
+  </div>
+<div class="progress-bar">
+
+  <div
+    class="progress-fill"
+    [style.width.%]="score"
+    [style.background]="progressColor"
+  >
+  </div>
+
+</div>
+  <div class="score-label">
+    Health Score
+  </div>
+
+  <div class="metric">
+    <span>Accessibility</span>
+    <span>{{ score + 2 }}</span>
+  </div>
+
+  <div class="metric">
+    <span>Consistency</span>
+    <span>{{ score - 2 }}</span>
+  </div>
+
+  <div class="metric">
+    <span>Typography</span>
+    <span>{{ score }}</span>
+  </div>
+
+  <div class="metric">
+    <span>Color Harmony</span>
+    <span>{{ score + 1 }}</span>
+  </div>
+
+</div>

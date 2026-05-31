@@ -1,0 +1,85 @@
+.export-grid {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.export-btn {
+  flex: 1;
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  background: rgba(15,23,42,.9);
+
+  border: 1px solid rgba(255,255,255,.08);
+
+  color: white;
+
+  cursor: pointer;
+}
+
+.download-btn {
+  width: 100%;
+
+  padding: 14px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #2563eb;
+
+  color: white;
+
+  cursor: pointer;
+}
+
+.export-btn {
+  background: #0f172a;
+  border: 1px solid rgba(255,255,255,.08);
+  color: white;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.export-btn:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+}
+
+.export-btn.active {
+  background: #2563eb;
+  border-color: #3b82f6;
+  box-shadow: 0 0 15px rgba(59,130,246,.4);
+}
+.success-message {
+  background: #16a34a;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.import-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #16a34a;
+  color: white;
+  cursor: pointer;
+  text-align: center;
+  margin-bottom: 12px;
+  margin-right: 16px;
+}
+
+.import-btn:hover {
+  background: #15803d;
+}
+.export-btn {
+  margin-right: 16px;
+  margin-bottom: 10px;
+}
