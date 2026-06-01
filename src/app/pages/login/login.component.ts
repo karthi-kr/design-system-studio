@@ -12,15 +12,23 @@ import { FormsModule } from '@angular/forms';
 export class LoginComponent {
   username = '';
   password = '';
+  usernameError = false;
+  passwordError = false;
   constructor(
     private router: Router
   ) {}
 
-  goToDashboard() {
-    this.router.navigate(['/dashboard']);
-  }
+ login() {
 
-  login() {
+  this.usernameError = !this.username.trim();
+  this.passwordError = !this.password.trim();
+
+  if (
+    this.usernameError ||
+    this.passwordError
+  ) {
+    return;
+  }
 
   localStorage.setItem(
     'username',

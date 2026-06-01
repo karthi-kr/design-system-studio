@@ -24,36 +24,41 @@
   <div class="login-card">
 
     <h2>
-      Welcome Back 👋
+     🚀 Hi Creator
     </h2>
 
     <p>
       Sign in to continue to Design System Studio
     </p>
 
-    <input
+<input
   type="text"
   [(ngModel)]="username"
+  (input)="usernameError = !username.trim()"
   placeholder="Username"
 />
 
+@if (usernameError) {
+  <small class="error-text">
+    Username is required
+  </small>
+}
 <input
   type="password"
   [(ngModel)]="password"
+  (input)="passwordError = !password.trim()"
   placeholder="Password"
 />
+@if (passwordError) {
+  <small class="error-text">
+    Password is required
+  </small>
+}
     <button
       class="signin-btn"
       (click)="login()"
     >
       Sign In →
-    </button>
-
-    <button
-      class="demo-btn"
-      (click)="goToDashboard()"
-    >
-      Explore Demo
     </button>
 
   </div>

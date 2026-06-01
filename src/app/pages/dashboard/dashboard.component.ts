@@ -21,7 +21,7 @@ export class DashboardComponent implements OnInit {
   username = '';
 
   userInitial = '';
-
+ isMobile = window.innerWidth < 768;
   constructor(
     private router: Router
   ) {}

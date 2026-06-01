@@ -1,3 +1,4 @@
+
 <div class="dashboard">
 
   <aside class="sidebar">
@@ -37,7 +38,13 @@
     >
       📦 Export
     </div>
-
+<div
+  class="nav-item"
+  [ngClass]="{ active: activeMenu === 'about' }"
+  (click)="scrollToSection('about-section', 'about')"
+>
+  ℹ️ About
+</div>
   </nav>
 
 </aside>
@@ -48,13 +55,15 @@
 
       <div class="welcome">
 
-        <h3>Welcome Back 👋</h3>
+    <h3>
+      Hello {{ username }} 
+    </h3>
 
-        <span>
-          Design System Studio Dashboard
-        </span>
+    <span>
+      Design System Studio Dashboard
+    </span>
 
-      </div>
+  </div>
 
       <div class="top-actions">
 
