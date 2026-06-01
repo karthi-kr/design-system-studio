@@ -1,59 +1,51 @@
-# DesignSystemStudio
+# 🎨 Design System Studio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.26.
+A modern web application for creating, customizing, previewing, and managing design systems from a single workspace.
 
-## Development server
+## 🚀 Live Demo
 
-To start a local development server, run:
+https://design-system-studio.netlify.app
 
-```bash
-ng serve
-```
+## ✨ Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 🎨 Design Tokens
+Customize colors, typography, border radius, font family, and theme presets with real-time updates.
 
-## Code scaffolding
+### 🧩 Component Playground
+Preview buttons, inputs, cards, badges, alerts, dialogs, and tables using your selected design tokens.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 📊 Theme Health
+Evaluate accessibility, consistency, typography, and color harmony across your design system.
 
-```bash
-ng generate component component-name
-```
+### 📦 Export Center
+Export design tokens and themes as JSON, SCSS, and CSS Variables.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### ℹ️ About Section
+Quick overview of the application and its core capabilities.
 
-```bash
-ng generate --help
-```
+## 🛠️ Tech Stack
 
-## Building
+- Angular 19
+- TypeScript
+- SCSS
+- Netlify
+- GitHub
 
-To build the project run:
 
-```bash
-ng build
-```
+## 📄 User Guide
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### 🎨 Design Tokens
+Configure colors, typography, border radius, font family, and theme presets.
 
-## Running unit tests
+### 🧩 Component Playground
+Preview components using your selected design tokens.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### 📊 Theme Health
+Analyze consistency, accessibility, and color harmony.
 
-```bash
-ng test
-```
+### 📦 Export Center
+Export themes and tokens as JSON, SCSS, and CSS variables.
 
-## Running end-to-end tests
+## 👨‍💻 Author
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Karthi KR
