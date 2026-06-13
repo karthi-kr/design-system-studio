@@ -21,7 +21,9 @@ export class DashboardComponent implements OnInit {
   username = '';
 
   userInitial = '';
- isMobile = window.innerWidth < 768;
+
+  isMobile = window.innerWidth < 768;
+
   constructor(
     private router: Router
   ) {}
@@ -29,14 +31,18 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
 
     const storedUser =
-      localStorage.getItem('username');
+      localStorage.getItem('user');
 
     if (storedUser) {
 
-      this.username = storedUser;
+      const user =
+        JSON.parse(storedUser);
+
+      this.username =
+        user.firstName;
 
       this.userInitial =
-        storedUser.charAt(0).toUpperCase();
+        user.firstName.charAt(0).toUpperCase();
 
     }
 
@@ -44,7 +50,9 @@ export class DashboardComponent implements OnInit {
 
   logout(): void {
 
-    localStorage.clear();
+    localStorage.removeItem('token');
+
+    localStorage.removeItem('user');
 
     this.router.navigate(['/']);
 

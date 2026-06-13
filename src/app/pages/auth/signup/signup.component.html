@@ -1,0 +1,203 @@
+<div class="login-container">
+
+  <div class="hero-section">
+
+    <div class="logo">
+      🎨 Design System Studio
+    </div>
+
+    <h1>
+      Create.
+      <br>
+      <span>Collaborate.</span>
+      <br>
+      Scale.
+    </h1>
+
+    <p>
+      Build your design systems faster with reusable
+      tokens, themes and components.
+    </p>
+
+  </div>
+
+  <div class="login-card">
+
+    <h2>
+      🚀 Create Account
+    </h2>
+
+    <p>
+      Join Design System Studio and start building
+      beautiful design systems.
+    </p>
+
+    <input
+  type="text"
+  [(ngModel)]="firstName"
+  (input)="firstNameError = !firstName.trim(); clearErrors()"
+  placeholder="First Name"
+/>
+
+    @if(firstNameError){
+      <small class="error-text">
+        First Name is required
+      </small>
+    }
+
+    <input
+  type="text"
+  [(ngModel)]="lastName"
+  (input)="lastNameError = !lastName.trim(); clearErrors()"
+  placeholder="Last Name"
+/>
+    @if(lastNameError){
+      <small class="error-text">
+        Last Name is required
+      </small>
+    }
+
+    <input
+  type="email"
+  [(ngModel)]="email"
+  (input)="emailError = !email.trim(); clearErrors()"
+  placeholder="Email"
+/>
+
+    @if(emailError){
+      <small class="error-text">
+        Email is required
+      </small>
+    }
+
+    <div class="password-wrapper">
+
+      <input
+  [type]="showPassword ? 'text' : 'password'"
+  [(ngModel)]="password"
+  (input)="passwordError = !password.trim(); clearErrors()"
+  placeholder="Password"
+/>
+
+      <span
+        class="toggle-password"
+        (click)="showPassword = !showPassword"
+      >
+        <i
+          class="pi"
+          [ngClass]="showPassword ? 'pi-eye-slash' : 'pi-eye'"
+        ></i>
+      </span>
+
+    </div>
+
+    @if(passwordError){
+      <small class="error-text">
+        Password is required
+      </small>
+    }
+
+    <div class="password-wrapper">
+
+      <input
+  [type]="showConfirmPassword ? 'text' : 'password'"
+  [(ngModel)]="confirmPassword"
+  (input)="confirmPasswordError = !confirmPassword.trim(); clearErrors()"
+  placeholder="Confirm Password"
+/>
+
+      <span
+        class="toggle-password"
+        (click)="showConfirmPassword = !showConfirmPassword"
+      >
+        <i
+          class="pi"
+          [ngClass]="showConfirmPassword ? 'pi-eye-slash' : 'pi-eye'"
+        ></i>
+      </span>
+
+    </div>
+
+    @if(confirmPasswordError){
+      <small class="error-text">
+        Confirm Password is required
+      </small>
+    }
+
+    @if(errorMessage){
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+    }
+@if(successMessage){
+  <div class="success-message">
+    {{ successMessage }}
+  </div>
+}
+    <button
+      class="signin-btn"
+      (click)="signup()"
+      [disabled]="isLoading"
+    >
+      {{ isLoading ? 'Creating Account...' : 'Sign Up →' }}
+    </button>
+
+    <p class="signup-link">
+      Already have an account?
+      <a routerLink="/">
+        Login
+      </a>
+    </p>
+
+  </div>
+
+</div>
+
+<div class="bottom-features">
+
+  <div class="feature-item">
+
+    <div class="icon">
+      🎨
+    </div>
+
+    <div>
+      <h3>Design Tokens</h3>
+      <p>
+        Manage colors, typography and spacing.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="feature-item">
+
+    <div class="icon">
+      🖥️
+    </div>
+
+    <div>
+      <h3>Live Preview</h3>
+      <p>
+        See your changes instantly.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="feature-item">
+
+    <div class="icon">
+      📦
+    </div>
+
+    <div>
+      <h3>Export</h3>
+      <p>
+        Export CSS, SCSS and JSON.
+      </p>
+    </div>
+
+  </div>
+
+</div>
